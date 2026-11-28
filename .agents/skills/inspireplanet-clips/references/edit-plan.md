@@ -11,12 +11,12 @@
 ## 素材检查与对齐
 
 ```bash
-python {skill}/scripts/align.py inspect replays/20261017-ep41.mp4
-python {skill}/scripts/align.py inspect replays/20261017-ep41.mp4 --frame 1400 --output replays/20261017-ep41-clips/inspect
-python {skill}/scripts/align.py transcribe replays/20261017-ep41.mp4 --start 1380 --duration 90 --output replays/20261017-ep41-clips/align-sunling --model small
+python {skill}/scripts/align.py inspect replays/2026/20261017-ep41/source/replay.mp4
+python {skill}/scripts/align.py inspect replays/2026/20261017-ep41/source/replay.mp4 --frame 1400 --output replays/2026/20261017-ep41/clips/work/inspect
+python {skill}/scripts/align.py transcribe replays/2026/20261017-ep41/source/replay.mp4 --start 1380 --duration 90 --output replays/2026/20261017-ep41/clips/work/align-sunling --model small
 ```
 
-时间参数全部是实际媒体秒数。模型下载目录默认 `replays/.models/`；可指定 `--model-dir`。工具只向模型仓库请求模型，不发送素材。模型未缓存且不允许联网时使用 `--offline`，缺模型则报告缺失，不切换到远程转写。已存在识别结果时先检查并复用，不重复下载或识别。
+以上 `source/replay.mp4` 是路径示例，使用时替换为实际回放文件名，不因归档统一而强制重命名原文件。时间参数全部是实际媒体秒数。模型下载目录默认 `replays/.models/`；可指定 `--model-dir`。工具只向模型仓库请求模型，不发送素材。模型未缓存且不允许联网时使用 `--offline`，缺模型则报告缺失，不切换到远程转写。已存在识别结果时先检查并复用，不重复下载或识别。
 
 已有本地模型时，也可将 `--model` 设为该模型目录的实际路径，配合 `--offline` 复用，不需要重新下载。
 
@@ -29,7 +29,7 @@ python {skill}/scripts/align.py transcribe replays/20261017-ep41.mp4 --start 138
 ```json
 {
   "version": 1,
-  "source": "../20261017-ep41.mp4",
+  "source": "../../source/replay.mp4",
   "event": {"year": 2026, "episode": 41, "date": "2026-10-17"},
   "brand": {"website": "inspireplanet.cc"},
   "clips": [
@@ -64,13 +64,13 @@ python {skill}/scripts/align.py transcribe replays/20261017-ep41.mp4 --start 138
 ## 渲染与复用
 
 ```bash
-python {skill}/scripts/render.py replays/20261017-ep41-clips/edit-plan.json --check
-python {skill}/scripts/render.py replays/20261017-ep41-clips/edit-plan.json --slug speaker-story
+python {skill}/scripts/render.py replays/2026/20261017-ep41/clips/work/edit-plan.json --check
+python {skill}/scripts/render.py replays/2026/20261017-ep41/clips/work/edit-plan.json --slug speaker-story
 ```
 
 `--check` 只检查计划和源媒体，不出片。执行渲染时要求所选条目 `confirmed: true`；这个字段仅记录用户已选片段，不能代替会话中的真实确认。默认选择全部条目，也可指定单条。修改主题、官网等画面设置后用同一剪辑单重渲染，不重复选段。
 
-每条默认生成 `{slug}-draft.mp4`、`{slug}.srt`、`{slug}.ass`、`{slug}-preview.jpg`。仅明确需要独立封面时加 `--cover`，额外生成 `{slug}-cover.jpg`，临时模板、日志和导出检查结果在 `work/`。输出强制留在被 Git 忽略的 `replays/` 内，防止误提交；不会覆盖源回放、剪辑单、字体或授权图片。已有的同名生成文件会重写；未加 `--cover` 时不会生成、重写或自动删除已有封面。检查预览供内部 QA 使用，不当作独立封面交付。
+每条默认在剪辑单所在目录生成 `{slug}-draft.mp4`、`{slug}.srt`、`{slug}.ass`、`{slug}-preview.jpg`。新一期交付时归位到 `clips/{slug}/`，同步更新文案、导航和本地重导出脚本路径；历史布局不因单次文案编辑迁移。仅明确需要独立封面时加 `--cover`，额外生成 `{slug}-cover.jpg`，临时模板、日志和导出检查结果在剪辑单旁的 `work/`。输出强制留在被 Git 忽略的 `replays/` 内，防止误提交；不会覆盖源回放、剪辑单、字体或授权图片。已有的同名生成文件会重写；未加 `--cover` 时不会生成、重写或自动删除已有封面。检查预览供内部 QA 使用，不当作独立封面交付。
 
 渲染后全片解码并输出尺寸、实际时长与轨道检查记录。程序成功不等于完成视觉检查、听审或得到公开授权。需要用户审阅的事项放到 `clip-{slug}.md`，与两平台文案一起维护。
 
