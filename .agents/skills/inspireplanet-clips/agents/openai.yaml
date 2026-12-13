@@ -1,4 +1,4 @@
 interface:
   display_name: "启发星球原声短视频"
   short_description: "从本地会议回放选段、剪辑、制作字幕封面及两平台文案，审阅后发布"
-  default_prompt: "使用 $inspireplanet-clips，检查本期本地回放并推荐选段；确认后制作初剪、字幕及小红书和视频号文案。"
+  default_prompt: "使用 $inspireplanet-clips，检查本期本地回放并推荐选段；确认后制作初剪、字幕及小红书和视频号文案。共享屏幕时优先保留分享者同一时段的同步动态人像，只有原回放未录到时才使用静态头像，并在交付时说明。"
