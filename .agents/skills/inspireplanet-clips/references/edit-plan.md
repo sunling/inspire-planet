@@ -64,9 +64,11 @@ python {skill}/scripts/align.py transcribe replays/20261017-ep41.mp4 --start 138
 
 ## 渲染与复用
 
+默认入口为 `scripts/render_themed.py`，下方命令用它生成浅色版。另有 `scripts/render.py` 供已确认的旧深绿版复用。浅色分配由期次及完整剪辑单的顺序确定；局部重导用原剪辑单配 `--slug`，不要删掉其他条目后抽色。仅换色时将产物另存一版，并用旧版音轨核对原声没有变化。
+
 ```bash
-python {skill}/scripts/render.py replays/20261017-ep41-clips/edit-plan.json --check
-python {skill}/scripts/render.py replays/20261017-ep41-clips/edit-plan.json --slug speaker-story
+python {skill}/scripts/render_themed.py replays/20261017-ep41-clips/edit-plan.json --check
+python {skill}/scripts/render_themed.py replays/20261017-ep41-clips/edit-plan.json --slug speaker-story
 ```
 
 `--check` 只检查计划和源媒体，不出片。执行渲染时要求所选条目 `confirmed: true`；这个字段仅记录用户已选片段，不能代替会话中的真实确认。默认选择全部条目，也可指定单条。修改主题、官网等画面设置后用同一剪辑单重渲染，不重复选段。
